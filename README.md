@@ -76,7 +76,7 @@ Each day's corroborated value is written to `cache/<region>-<metric>.json` (git 
 
 ### Running it on GitHub Actions
 
-`.github/workflows/publish.yml` runs both registered publishers once a day at 06:00 UTC, one after the other, and keeps each publisher's cache between runs. Each run's log and summary is the record of that day. It needs repository secrets `MVUA_PUBLISHER_SEED_HEX_A`, `MVUA_PUBLISHER_SEED_HEX_B` and `MVUA_SUBMITTER_SECRET`, and repository variables `MVUA_ORACLE_CONTRACT_ID`, `MVUA_REGION`, `MVUA_LATITUDE` and `MVUA_LONGITUDE`. The schedule stays off until the variable `MVUA_PUBLISH_ENABLED` is `true`, so it can be merged before the publishers are registered on the oracle; it can also be started by hand from the Actions tab.
+`.github/workflows/publish.yml` runs both registered publishers daily, scheduled at 06:00 UTC with a second start at 12:00 UTC (GitHub often delays scheduled runs by hours; the later start finds the day already submitted), one publisher after the other, and keeps each publisher's cache between runs. Each run's log and summary is the record of that day. It needs repository secrets `MVUA_PUBLISHER_SEED_HEX_A`, `MVUA_PUBLISHER_SEED_HEX_B` and `MVUA_SUBMITTER_SECRET`, and repository variables `MVUA_ORACLE_CONTRACT_ID`, `MVUA_REGION`, `MVUA_LATITUDE` and `MVUA_LONGITUDE`. The schedule stays off until the variable `MVUA_PUBLISH_ENABLED` is `true`, so it can be merged before the publishers are registered on the oracle; it can also be started by hand from the Actions tab.
 
 ### Running it daily
 
