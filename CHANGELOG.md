@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The daily workflow also starts at 12:00 UTC, as well as 06:00. GitHub delayed the 06:00 schedule by 9 to 11 hours through November and had not started it by 17:00 UTC on 2026-11-30 (that day was run by hand). Whichever start lands first submits; the other reports `already submitted`, so a day is never counted twice.
 - The cross check source is now NOAA's GFS model via Open-Meteo by default (`MVUA_CROSS_SOURCE=gfs`), with NOAA GHCN-Daily stations still selectable (`noaa`). Most GHCN-Daily stations in Kenya, Nigeria and Tanzania stopped reporting daily in 2025 (Kano's last value is from June 2025), so a NOAA cross check would refuse to submit almost every day (DR-0039). The Open-Meteo source takes an optional `model`.
 
 ### Added
