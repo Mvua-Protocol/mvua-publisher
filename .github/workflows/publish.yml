@@ -16,12 +16,13 @@ name: Daily publisher
 
 on:
   schedule:
-    - cron: "0 6 * * *" # 06:00 UTC: yesterday is complete and both models have it
-    # A second start, because GitHub often delays scheduled runs by many hours
-    # and can skip one. Whichever lands first submits; the other finds the day
-    # in the cache (or the oracle rejects it as a replay) and reports
-    # "already submitted", so nothing is counted twice.
-    - cron: "0 12 * * *"
+    # Every 3 hours from 06:15 to 21:15 UTC. Not earlier: before about 06:00
+    # yesterday may not be complete in both sources. GitHub delays scheduled
+    # runs by hours and sometimes skips them (both daily starts were skipped
+    # on 2026-12-01). The first start of the day submits yesterday's reading;
+    # later starts find the day in the cache (or the oracle rejects it as a
+    # replay) and report "already submitted", sending no transaction.
+    - cron: "15 6-21/3 * * *"
   workflow_dispatch:
 
 permissions:
