@@ -49,7 +49,7 @@ The one genuine coupling is the payload schema. See [The schema contract](#the-s
 
 ## How a run works
 
-A run reports a single UTC day and either submits one observation or aborts. It never submits a half made reading: a missing observation is safe, a wrong one is not.
+A run reports a single UTC day and either submits one observation or aborts. By default that is the latest UTC day that ended at least 6 hours earlier, so a run that starts late, even just after midnight, never reports a day the weather sources have not finished. It never submits a half made reading: a missing observation is safe, a wrong one is not.
 
 ```
   Open-Meteo (primary) ─┐

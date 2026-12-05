@@ -17,9 +17,11 @@
  * day whose run failed before it had a value (a source was down) is fetched
  * and submitted by the next run, up to 7 days back.
  *
- * Usage: `npm run dev [YYYY-MM-DD]` (defaults to yesterday UTC).
+ * Usage: `npm run dev [YYYY-MM-DD]` (defaults to the latest UTC day that ended
+ * at least 6 hours ago; see `day.ts`).
  */
 import { datesToSubmit, loadCache, saveCache } from "./cache.js";
+import { lastSettledDay } from "./day.js";
 import { loadConfig } from "./config.js";
 import { createLogger } from "./logger.js";
 import { normalizeRainfall } from "./normalize.js";
@@ -30,13 +32,6 @@ import { createNoaaSource } from "./sources/noaa.js";
 import { createOpenMeteoSource } from "./sources/open-meteo.js";
 import { submitObservation } from "./submit.js";
 
-/** The previous complete UTC day as YYYY-MM-DD. */
-function yesterdayUtc(now: Date = new Date()): string {
-  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-  d.setUTCDate(d.getUTCDate() - 1);
-  return d.toISOString().slice(0, 10);
-}
-
 /** Representative unix-seconds timestamp for a UTC date (midday). */
 function timestampForDate(date: string): bigint {
   return BigInt(Math.floor(Date.parse(`${date}T12:00:00Z`) / 1000));
@@ -45,7 +40,7 @@ function timestampForDate(date: string): bigint {
 async function main(): Promise<void> {
   const config = loadConfig();
   const log = createLogger(config.logLevel);
-  const date = process.argv[2] ?? yesterdayUtc();
+  const date = process.argv[2] ?? lastSettledDay();
 
   const publisher = keypairFromSeedHex(config.publisherSeedHex);
   log.info("run start", {
