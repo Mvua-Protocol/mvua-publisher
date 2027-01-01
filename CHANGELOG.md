@@ -12,6 +12,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - A day whose run failed before it had a value was lost for good: the cache only replays days it already holds, and on 2026-11-20 and 2026-11-21 one publisher's GFS fetch failed four times, so that publisher never reported 2026-11-19 or 2026-11-20. The next run now also fetches and submits any days missed since the newest cached day (up to 7), oldest first; a missed day whose sources are still down is skipped so it cannot block newer days. Source fetches also retry longer, 6 tries over about 2.5 minutes instead of 4 over 14 seconds.
 - The built entrypoint is `dist/src/index.js` (the build compiles `src/` and `test/` together under `dist/`), but the daily workflow, `npm start`, the `bin` entry and the README's cron and Task Scheduler examples all pointed at `dist/index.js`. The first scheduled run failed with `Cannot find module`; all of them now use the right path.
 
+### Security
+
+- `axios` 1.20.0 to 1.22.0 through an npm override, for GHSA-6746-99mh-37fc and GHSA-26pv-57r2-4g6r. `@stellar/stellar-sdk` pins 1.20.0 exactly, including in its latest release (17.5.0), so the override is needed until the SDK updates it. The publisher does not call `axios` directly; the SDK uses it for network requests.
+
 ### Changed
 
 - README links the `oracle-adapter` redeployed on testnet with the rent fix (mvua-contract DR-0046), which this publisher has reported to since 2027-01-01. Its first data day there is 2026-12-31; the 30 day live run was on the previous oracle.
