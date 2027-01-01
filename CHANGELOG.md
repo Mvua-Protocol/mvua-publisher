@@ -12,6 +12,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - A day whose run failed before it had a value was lost for good: the cache only replays days it already holds, and on 2026-11-20 and 2026-11-21 one publisher's GFS fetch failed four times, so that publisher never reported 2026-11-19 or 2026-11-20. The next run now also fetches and submits any days missed since the newest cached day (up to 7), oldest first; a missed day whose sources are still down is skipped so it cannot block newer days. Source fetches also retry longer, 6 tries over about 2.5 minutes instead of 4 over 14 seconds.
 - The built entrypoint is `dist/src/index.js` (the build compiles `src/` and `test/` together under `dist/`), but the daily workflow, `npm start`, the `bin` entry and the README's cron and Task Scheduler examples all pointed at `dist/index.js`. The first scheduled run failed with `Cannot find module`; all of them now use the right path.
 
+### Security
+
+- `axios` 1.20.0 to 1.22.0 through an npm override, for GHSA-6746-99mh-37fc and GHSA-26pv-57r2-4g6r. `@stellar/stellar-sdk` pins 1.20.0 exactly, including in its latest release (17.5.0), so the override is needed until the SDK updates it. The publisher does not call `axios` directly; the SDK uses it for network requests.
+
 ### Changed
 
 - The daily workflow now starts every 3 hours from 06:15 to 21:15 UTC (six starts, none before yesterday is complete in both sources) instead of once a day at 06:00 UTC. GitHub delayed the daily start by 6 to 11 hours through November and skipped both scheduled starts on 2026-12-01 (that day, and 2026-11-30, were run by hand). The first start of the day submits; later starts report `already submitted` and send no transaction, so a day is never counted twice.
