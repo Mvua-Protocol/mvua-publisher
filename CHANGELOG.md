@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2027-01-02
+
 ### Fixed
 
 - A run reported "yesterday" by the clock when it actually started, so a scheduled start that GitHub delayed past midnight reported a day that had ended minutes earlier (the 21:15 UTC start of 2026-12-04 ran at 00:55 on 2026-12-05 and reported 2026-12-04, before the weather sources may have finished it). A run now reports the latest UTC day that ended at least 6 hours earlier (`src/day.ts`); a start before 06:00 UTC falls back to the day before, which is normally already submitted. The value that day was correct (0 mm in the dry season, both sources agreeing), but in a rainy season it could have signed a part-day total.
@@ -49,3 +51,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `zod` pin raised from `3.24.1` to `4.6.7` to clear GHSA-mrhx-c7xc-m3w5 (memory exhaustion validating oversized constrained collections, fixed only in 4.6.6 and later). The configuration schema in `src/config.ts` needed no changes; behavior is unchanged (DR-0034).
 - Lockfile refresh moves the transitive `follow-redirects` (via `@stellar/stellar-sdk` and `axios`) from `1.16.0` to `1.16.2`, clearing three high severity credential header advisories (GHSA-q3jh-wrc6-jgq8, GHSA-8r9p-f939-6h3c, GHSA-mrwp-f3q8-3g9p).
+
+[Unreleased]: https://github.com/Mvua-Protocol/mvua-publisher/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Mvua-Protocol/mvua-publisher/releases/tag/v0.2.0
+[0.1.0]: https://github.com/Mvua-Protocol/mvua-publisher/releases/tag/v0.1.0
